@@ -29,7 +29,7 @@ The core CLI expects:
 
 | Requirement | Why |
 |---|---|
-| Bash | Runs the CLI and plugin hooks |
+| Bash 4.4 or later | Runs the CLI and plugin hooks. GitHub-hosted Ubuntu runners include it; macOS includes an older version |
 | Git | Reads commits, tags, branches, and creates release tags |
 | Standard Unix tools | Used for text processing and shell operations |
 
@@ -49,6 +49,8 @@ Or add `bin/` to `PATH`:
 export PATH="$PWD/bin:$PATH"
 zero-release --dry-run
 ```
+
+![Dry run output showing next version 1.5.0 and its release notes]({{ site.baseurl }}/assets/images/dry-run.svg)
 
 Dry-run mode analyzes the release that would be produced without creating commits, tags, pushes, network calls, or file modifications.
 

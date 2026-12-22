@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 462" width="960" height="462" role="img" aria-labelledby="t d">
+<title id="t">Output of a dry run</title>
+<desc id="d">Shortened output of zero-release --dry-run. The next version is 1.5.0, with one feature and one bug fix in the release notes.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#a9b8d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="960" height="462" rx="20" fill="#0d1424"/>
+<circle cx="34" cy="30" r="7" fill="#ff7b7b"/>
+<circle cx="58" cy="30" r="7" fill="#ffc857"/>
+<circle cx="82" cy="30" r="7" fill="#3ddc97"/>
+<path d="M0 56 H960" fill="none" stroke="#33446b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="92" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="19" fill="#3ddc97" font-weight="700" text-anchor="start" xml:space="preserve">$ zero-release --dry-run --branches main</text>
+<text x="34" y="134" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="19" fill="#f1f5ff" font-weight="400" text-anchor="start" xml:space="preserve">Branch: main (stable)</text>
+<text x="34" y="163" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="19" fill="#f1f5ff" font-weight="400" text-anchor="start" xml:space="preserve">Previous version: 1.4.0</text>
+<text x="34" y="192" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="19" fill="#f1f5ff" font-weight="400" text-anchor="start" xml:space="preserve">Bump: minor</text>
+<text x="34" y="221" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="19" fill="#3ddc97" font-weight="700" text-anchor="start" xml:space="preserve">Next version: 1.5.0</text>
+<text x="34" y="250" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="19" fill="#f1f5ff" font-weight="400" text-anchor="start" xml:space="preserve">Would create tag: yes</text>
+<text x="34" y="292" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="19" fill="#a9b8d8" font-weight="400" text-anchor="start" xml:space="preserve">Release notes preview:</text>
+<text x="34" y="321" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="19" fill="#f1f5ff" font-weight="700" text-anchor="start" xml:space="preserve">## v1.5.0</text>
+<text x="34" y="350" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="19" fill="#7db0ff" font-weight="700" text-anchor="start" xml:space="preserve">### Features</text>
+<text x="34" y="379" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="19" fill="#f1f5ff" font-weight="400" text-anchor="start" xml:space="preserve">- add gift cards (2a3ff92)</text>
+<text x="34" y="408" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="19" fill="#7db0ff" font-weight="700" text-anchor="start" xml:space="preserve">### Bug Fixes</text>
+<text x="34" y="437" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="19" fill="#f1f5ff" font-weight="400" text-anchor="start" xml:space="preserve">- **cart**: keep items after login (5659438)</text>
+</svg>

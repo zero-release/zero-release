@@ -5,37 +5,20 @@ nav_order: 1
 
 # 0️⃣🚀 zero-release
 
-Zero-runtime-dependency semantic release automation for GitHub Actions, written in Bash and based on Conventional Commits.
+**Semantic releases for GitHub Actions. No packages to install, and small enough to read.**
 
-`zero-release` is for projects that want semantic release automation without making the release toolchain a large runtime dependency. It is inspired by semantic-release, but it is not semantic-release compatible and intentionally does not load `.releaserc` files.
+![Commits go into zero-release, which calculates the next version and creates a Git tag, a GitHub Release, and an optional npm package]({{ site.baseurl }}/assets/images/flow.svg)
+
+zero-release reads your Conventional Commits, calculates the next version, writes the release notes, and creates the tag. Plugins add GitHub Releases, npm publishing, changelogs, and notifications.
 
 ## Start here
 
 - [Getting Started]({{ site.baseurl }}/guide/getting-started/)
 - [Concepts]({{ site.baseurl }}/guide/concepts/)
 - [GitHub Actions]({{ site.baseurl }}/guide/github-actions/)
+- [Comparison with other tools]({{ site.baseurl }}/guide/comparison/)
 - [Plugins]({{ site.baseurl }}/plugins/)
 - [CLI Reference]({{ site.baseurl }}/reference/cli/)
-
-## How it fits together
-
-```mermaid
-flowchart LR
-  accTitle: zero-release system overview
-  accDescr: Commits and tags are read by the Bash CLI, which calculates a release, creates notes and tags, and runs explicit plugins.
-
-  commits[Conventional Commits] --> cli[zero-release CLI]
-  tags[Git tags] --> cli
-  cli --> version[Next SemVer version]
-  cli --> notes[Generated release notes]
-  cli --> tag[Annotated Git tag]
-  notes --> changelog[CHANGELOG.md]
-  notes --> githubRelease[GitHub Release]
-  version --> packageJson[package.json]
-  tag --> remote[Git remote]
-  cli --> npm[npm publish]
-  cli --> notify[Notifications]
-```
 
 ## Minimal workflow
 
