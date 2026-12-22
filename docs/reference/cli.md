@@ -46,7 +46,7 @@ The default command performs the full release flow.
 zero-release --dry-run
 zero-release --json
 zero-release --branches main,master
-zero-release --plugins release-notes,changelog,package-json,github-release
+zero-release --plugins release-notes,github-release
 zero-release --tag-format "v%s"
 zero-release --changelog-file NEWS.md
 zero-release --package-json package.json

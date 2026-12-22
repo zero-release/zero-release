@@ -48,7 +48,7 @@ The GitHub Release should point to a tag that exists on GitHub.
 
 zero-release needs tags and commit history to find the previous release and analyze the commit range.
 
-The default shallow checkout can hide tags or older commits. Use:
+The default shallow checkout can hide tags or older commits. When no release tag is reachable in a shallow clone, zero-release stops with an error instead of guessing a version. Use:
 
 ```yaml
 - uses: actions/checkout@v4
@@ -79,6 +79,12 @@ Pull request events default to dry-run in GitHub Actions.
 
 This means zero-release can preview the release result without creating commits, tags, pushes, network calls, packages, GitHub Releases, or notifications.
 
+The preview uses the target branch of the pull request, not the branch that contains the changes.
+
+## What if publishing fails halfway?
+
+Rerun the failed job. zero-release finds the tag it already pushed and finishes publishing. See [Recovering a failed release]({{ site.baseurl }}/guide/github-actions/#recovering-a-failed-release).
+
 ## Can plugins run in any order?
 
 The user-provided `--plugins` order does not control lifecycle order.
@@ -98,7 +104,7 @@ zero-release doctor
 Then check:
 
 - current branch is allowed;
-- previous tags are available;
+- previous tags are available in the history of the current branch;
 - commits match the release rules;
 - pull request dry-run behavior is expected.
 

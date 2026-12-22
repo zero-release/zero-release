@@ -26,7 +26,7 @@ Typical usage:
 
 ```bash
 SLACK_WEBHOOK_URL="https://hooks.slack.com/services/..." \
-  zero-release --plugins release-notes,changelog,github-release,slack
+  zero-release --plugins release-notes,github-release,slack
 ```
 
 The webhook is required only for real releases that reach `notify`.
@@ -39,7 +39,7 @@ Typical usage:
 
 ```bash
 ZERO_RELEASE_WEBHOOK_URL="https://example.com/release-hook" \
-  zero-release --plugins release-notes,changelog,github-release,webhook
+  zero-release --plugins release-notes,github-release,webhook
 ```
 
 ## Google Chat
@@ -50,8 +50,12 @@ Typical usage:
 
 ```bash
 GCHAT_WEBHOOK_URL="https://chat.googleapis.com/..." \
-  zero-release --plugins release-notes,changelog,github-release,gchat
+  zero-release --plugins release-notes,github-release,gchat
 ```
+
+## Reruns
+
+Rerunning a failed release job runs the notification plugins again, so the same release can be announced twice.
 
 ## Safety
 

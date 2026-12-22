@@ -13,7 +13,7 @@ It does not replace Git tags. The tag is still the Git-native version marker. Th
 ## Enable it
 
 ```bash
-zero-release --plugins release-notes,changelog,package-json,github-release
+zero-release --plugins release-notes,github-release
 ```
 
 In GitHub Actions:
@@ -21,7 +21,7 @@ In GitHub Actions:
 ```yaml
 - uses: zero-release/zero-release@v1
   with:
-    plugins: "release-notes,changelog,package-json,github-release"
+    plugins: "release-notes,github-release"
     branches: "main"
 ```
 
@@ -66,6 +66,10 @@ The payload contains:
 | `ZERO_RELEASE_GITHUB_RELEASE_NAME` | Next tag | Release title |
 | `GITHUB_REPOSITORY` | Parsed from `origin` when possible | Repository in `owner/name` form |
 | `GITHUB_API_URL` | `https://api.github.com` | GitHub API base URL, useful for GitHub Enterprise |
+
+## Retrying a failed release
+
+If publishing fails after the tag is pushed, fix the cause and rerun the failed job. A GitHub Release that already exists for the tag is skipped. The notes come from the annotated tag.
 
 ## Guardrails
 

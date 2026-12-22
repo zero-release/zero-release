@@ -70,7 +70,7 @@ jobs:
       - uses: zero-release/zero-release@v1
         id: release
         with:
-          plugins: "release-notes,changelog,package-json,github-release"
+          plugins: "release-notes,github-release"
           branches: "main"
 ```
 
@@ -79,7 +79,7 @@ jobs:
 For stricter reproducibility, pin a full version tag:
 
 ```yaml
-- uses: zero-release/zero-release@v1.0.0
+- uses: zero-release/zero-release@v1.3.1
 ```
 
 **Inputs:** `dry-run`, `plugins`, `branches`, `prerelease-branches`, `tag-format`, `changelog-file`, `package-json`, `resume`, `debug`. See [`action.yml`](https://github.com/zero-release/zero-release/blob/main/action.yml) for full descriptions.
@@ -108,7 +108,7 @@ jobs:
       - uses: zero-release/zero-release@v1
         id: release
         with:
-          plugins: "release-notes,changelog,package-json,github-release"
+          plugins: "release-notes,github-release"
           branches: "main"
 ```
 
@@ -133,7 +133,7 @@ Pick the mode that matches the repository.
     plugins: "release-notes,github-release"
 ```
 
-**Commit release assets** updates files such as `CHANGELOG.md` or `package.json`, then commits them before tagging:
+**Commit release assets** updates `CHANGELOG.md` and `package.json`, then commits them before tagging. Keep `git-commit` in the list: without it, the updated files are not part of the release. Remove `package-json` if the project has no `package.json`:
 
 ```yaml
 - run: |
@@ -192,7 +192,7 @@ Prereleases are opt-in. Stable releases only run from branches configured with `
   with:
     branches: "main"
     prerelease-branches: "alpha,beta,rc,next:beta"
-    plugins: "release-notes,changelog,package-json,github-release"
+    plugins: "release-notes,github-release"
 ```
 
 The prerelease identifier defaults to the branch name unless mapped:
@@ -218,7 +218,7 @@ zero-release --debug
 zero-release --no-push
 zero-release --no-tag
 zero-release --branches main,master
-zero-release --plugins release-notes,changelog,package-json,github-release,npm
+zero-release --plugins release-notes,changelog,package-json,git-commit,npm,github-release
 zero-release --tag-format "v%s"
 zero-release --changelog-file CHANGELOG.md
 zero-release --package-json package.json
@@ -232,7 +232,7 @@ Or configure the composite action with `with:` inputs:
   with:
     dry-run: "false"
     branches: "main"
-    plugins: "release-notes,changelog,package-json,github-release"
+    plugins: "release-notes,github-release"
     tag-format: "v%s"
     changelog-file: "CHANGELOG.md"
     package-json: "package.json"
@@ -366,7 +366,22 @@ The default command performs the full release flow. `analyze` calculates the rel
   "bump": "minor",
   "channel": "stable",
   "dryRun": true,
-  "currentBranch": "main"
+  "currentBranch": "main",
+  "commits": {
+    "total": 3,
+    "features": 1,
+    "fixes": 1,
+    "performance": 0,
+    "breaking": 0,
+    "other": 1
+  },
+  "plugins": {
+    "verify": [],
+    "generateNotes": ["release-notes"],
+    "prepare": [],
+    "publish": [],
+    "notify": []
+  }
 }
 ```
 
@@ -377,7 +392,7 @@ zero-release doctor
 zero-release doctor --json
 ```
 
-Doctor checks Bash, Git, repository state, tag availability, branch detection, branch allowlists, remote/provider detection, plugin names, optional network plugin requirements and secrets, GitHub pull request safety, and whether dry-run would be defaulted.
+Doctor checks Bash, Git, repository state, tag availability, full Git history, branch detection, branch allowlists, remote/provider detection, plugin names, optional network plugin requirements and secrets, GitHub pull request safety, and whether dry-run would be defaulted.
 
 Doctor does not perform release actions.
 
@@ -410,7 +425,7 @@ Core analysis and publishing are handled by the CLI. Plugins are executable hook
 | No `.releaserc` support | Keeps configuration explicit through flags/env |
 | No `jq` | Keeps the core free of non-standard runtime dependencies |
 | No improvised JSON/YAML config parser | Avoids fragile config parsing behavior |
-| No network calls in the core | Keeps network behavior isolated to explicit plugins |
+| The core only contacts the Git remote | Keeps other network behavior isolated to explicit plugins |
 | Network plugins are skipped in dry-run | Keeps PR and preview workflows safe |
 | Pull request events default to dry-run | Prevents publishing from PR workflows |
 | Releases only run on allowed branches | Avoids accidental releases from arbitrary branches |
@@ -465,6 +480,7 @@ Run syntax checks:
 for file in bin/zero-release bin/semantic-release lib/*.sh plugins/*/plugin; do
   bash -n "$file"
 done
+shellcheck --severity=error bin/* lib/*.sh plugins/*/plugin
 ```
 
 Run tests:
