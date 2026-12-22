@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" role="img" aria-labelledby="t d">
+<title id="t">Tamanho instalado da ferramenta de release</title>
+<desc id="d">semantic-release: 70 megabytes em 427 pacotes npm. Action do release-please: 4 megabytes em um arquivo JavaScript. zero-release: 0,07 megabyte de scripts em Bash.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#a9b8d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="960" height="320" rx="20" fill="#0d1424"/>
+<text x="40" y="50" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="22" fill="#f1f5ff" font-weight="700" text-anchor="start" xml:space="preserve">Tamanho instalado da ferramenta de release</text>
+<text x="40" y="106" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#f1f5ff" font-weight="700" text-anchor="start" xml:space="preserve">semantic-release</text>
+<text x="40" y="130" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#a9b8d8" font-weight="400" text-anchor="start" xml:space="preserve">427 pacotes npm</text>
+<rect x="290" y="88" width="520.0" height="40" rx="8.0" fill="#ffc857"/>
+<text x="824.0" y="116" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" fill="#ffc857" font-weight="700" text-anchor="start" xml:space="preserve">70 MB</text>
+<text x="40" y="182" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#f1f5ff" font-weight="700" text-anchor="start" xml:space="preserve">release-please</text>
+<text x="40" y="206" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#a9b8d8" font-weight="400" text-anchor="start" xml:space="preserve">1 arquivo JavaScript</text>
+<rect x="290" y="164" width="29.9" height="40" rx="8.0" fill="#7db0ff"/>
+<text x="333.91477272727275" y="192" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" fill="#7db0ff" font-weight="700" text-anchor="start" xml:space="preserve">4 MB</text>
+<text x="40" y="258" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#f1f5ff" font-weight="700" text-anchor="start" xml:space="preserve">zero-release</text>
+<text x="40" y="282" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#a9b8d8" font-weight="400" text-anchor="start" xml:space="preserve">scripts em Bash, sem pacotes</text>
+<rect x="290" y="240" width="4.0" height="40" rx="2.0" fill="#3ddc97"/>
+<text x="308" y="268" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" fill="#3ddc97" font-weight="700" text-anchor="start" xml:space="preserve">0,07 MB</text>
+</svg>

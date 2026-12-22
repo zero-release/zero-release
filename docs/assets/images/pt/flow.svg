@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 356" width="960" height="356" role="img" aria-labelledby="t d">
+<title id="t">Dos commits ao release</title>
+<desc id="d">Os commits entram no zero-release, que calcula a versão 1.5.0 e cria uma tag no Git, um GitHub Release e, opcionalmente, um pacote no npm.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#a9b8d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="960" height="356" rx="20" fill="#0d1424"/>
+<text x="176" y="48" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#a9b8d8" font-weight="600" text-anchor="middle" xml:space="preserve">Seus commits</text>
+<text x="797" y="48" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#a9b8d8" font-weight="600" text-anchor="middle" xml:space="preserve">Seu release</text>
+<rect x="40" y="80" width="272" height="58" rx="14" fill="#18223b" stroke="#33446b" stroke-width="1.5"/>
+<text x="60" y="117" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="19" fill="#f1f5ff" font-weight="400" text-anchor="start" xml:space="preserve"><tspan fill="#7db0ff" font-weight="700">fix:</tspan> keep cart items</text>
+<path d="M312 109 C350 109 345 191 378 191" fill="none" stroke="#a9b8d8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="40" y="162" width="272" height="58" rx="14" fill="#18223b" stroke="#33446b" stroke-width="1.5"/>
+<text x="60" y="199" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="19" fill="#f1f5ff" font-weight="400" text-anchor="start" xml:space="preserve"><tspan fill="#3ddc97" font-weight="700">feat:</tspan> add gift cards</text>
+<path d="M312 191 C350 191 345 191 378 191" fill="none" stroke="#a9b8d8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="40" y="244" width="272" height="58" rx="14" fill="#18223b" stroke="#33446b" stroke-width="1.5"/>
+<text x="60" y="281" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="19" fill="#f1f5ff" font-weight="400" text-anchor="start" xml:space="preserve"><tspan fill="#a9b8d8" font-weight="700">docs:</tspan> update guide</text>
+<path d="M312 273 C350 273 345 191 378 191" fill="none" stroke="#a9b8d8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="386" y="116" width="212" height="150" rx="20" fill="#12302c" stroke="#3ddc97" stroke-width="2.5"/>
+<text x="492" y="160" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="24" fill="#f1f5ff" font-weight="700" text-anchor="middle" xml:space="preserve">zero-release</text>
+<text x="492" y="212" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="22" fill="#3ddc97" font-weight="700" text-anchor="middle" xml:space="preserve">1.4.0 → 1.5.0</text>
+<text x="492" y="243" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#a9b8d8" font-weight="400" text-anchor="middle" xml:space="preserve">próxima versão</text>
+<path d="M598 191 C640 191 630 109 666 109" fill="none" stroke="#a9b8d8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="674" y="76" width="246" height="66" rx="14" fill="#18223b" stroke="#33446b" stroke-width="1.5"/>
+<circle cx="702" cy="109" r="15" fill="#3ddc97"/><path d="M696 109 l4.5 5 l8 -9.5" fill="none" stroke="#0d1424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="730" y="105" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#f1f5ff" font-weight="700" text-anchor="start" xml:space="preserve">Tag no Git</text>
+<text x="730" y="128" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#a9b8d8" font-weight="400" text-anchor="start" xml:space="preserve">v1.5.0</text>
+<path d="M598 191 C640 191 630 191 666 191" fill="none" stroke="#a9b8d8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="674" y="158" width="246" height="66" rx="14" fill="#18223b" stroke="#33446b" stroke-width="1.5"/>
+<circle cx="702" cy="191" r="15" fill="#3ddc97"/><path d="M696 191 l4.5 5 l8 -9.5" fill="none" stroke="#0d1424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="730" y="187" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#f1f5ff" font-weight="700" text-anchor="start" xml:space="preserve">GitHub Release</text>
+<text x="730" y="210" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#a9b8d8" font-weight="400" text-anchor="start" xml:space="preserve">com as notas</text>
+<path d="M598 191 C640 191 630 273 666 273" fill="none" stroke="#a9b8d8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="674" y="240" width="246" height="66" rx="14" fill="#18223b" stroke="#33446b" stroke-width="1.5"/>
+<circle cx="702" cy="273" r="15" fill="#3ddc97"/><path d="M696 273 l4.5 5 l8 -9.5" fill="none" stroke="#0d1424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="730" y="269" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#f1f5ff" font-weight="700" text-anchor="start" xml:space="preserve">Pacote no npm</text>
+<text x="730" y="292" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#a9b8d8" font-weight="400" text-anchor="start" xml:space="preserve">opcional</text>
+</svg>
