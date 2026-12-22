@@ -31,6 +31,7 @@ The default command performs the full release flow.
 | `--debug` | `false` | Print debug logs to stderr |
 | `--no-push` | `false` | Create local release work but do not push Git tags or branches |
 | `--no-tag` | `false` | Do not create a tag |
+| `--resume` | auto in GitHub Actions reruns | Finish publishing the release already tagged at the current commit. Set `ZERO_RELEASE_RESUME=false` to disable |
 | `--branches` | `main,master` | Comma-separated stable branches |
 | `--plugins` | `release-notes` | Comma-separated plugins |
 | `--tag-format` | `v%s` | Tag format with one `%s` placeholder |
@@ -64,6 +65,7 @@ Doctor checks:
 - Bash and Git availability;
 - repository state;
 - tag availability;
+- full Git history (not a shallow clone);
 - current branch detection;
 - stable and prerelease branch allowlists;
 - remote/provider detection;
@@ -88,6 +90,7 @@ Plugins receive release context through `ZERO_RELEASE_*` environment variables, 
 | `ZERO_RELEASE_DRY_RUN` | Whether dry-run is active |
 | `ZERO_RELEASE_NO_PUSH` | Whether pushes are disabled |
 | `ZERO_RELEASE_NO_TAG` | Whether tag creation is disabled |
+| `ZERO_RELEASE_RESUMING` | Whether an already tagged release is being finished |
 | `ZERO_RELEASE_CURRENT_BRANCH` | Current branch |
 | `ZERO_RELEASE_CHANNEL` | `stable` or prerelease channel |
 | `ZERO_RELEASE_NOTES_FILE` | Path to generated release notes |

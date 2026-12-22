@@ -1,18 +1,29 @@
 #!/usr/bin/env bash
 
+# A marker counts only at the start of a line and followed by a colon. Leading
+# asterisks are accepted because squash merges turn commit bodies into lists.
+ZR_BREAKING_FOOTER_RE='^[[:space:]*]*BREAKING[ -]CHANGE:[[:space:]]*(.*)$'
+
 zr_commit_is_breaking() {
   local subject="$1"
   local body="$2"
+  local line
   local breaking_header_re='^[A-Za-z0-9][A-Za-z0-9-]*(\([^)]+\))?!:'
 
   if [[ "$subject" =~ $breaking_header_re ]]; then
     return 0
   fi
 
-  case "$subject"$'\n'"$body" in
-    *"BREAKING CHANGE"*|*"BREAKING-CHANGE"*) return 0 ;;
-    *) return 1 ;;
-  esac
+  while IFS= read -r line; do
+    if [[ "$line" =~ $ZR_BREAKING_FOOTER_RE ]]; then
+      return 0
+    fi
+  done <<EOF
+$subject
+$body
+EOF
+
+  return 1
 }
 
 zr_commit_type() {
@@ -61,7 +72,7 @@ zr_commit_hash_from_record() {
 zr_breaking_description() {
   local subject="$1"
   local body="$2"
-  local line rest
+  local line
   local breaking_header_re='^[A-Za-z0-9][A-Za-z0-9-]*(\([^)]+\))?!:'
 
   if [[ "$subject" =~ $breaking_header_re ]]; then
@@ -70,26 +81,10 @@ zr_breaking_description() {
   fi
 
   while IFS= read -r line; do
-    case "$line" in
-      *"BREAKING CHANGE:"*)
-        rest="${line#*BREAKING CHANGE:}"
-        printf '%s\n' "${rest# }"
-        return 0
-        ;;
-      *"BREAKING-CHANGE:"*)
-        rest="${line#*BREAKING-CHANGE:}"
-        printf '%s\n' "${rest# }"
-        return 0
-        ;;
-      *"BREAKING CHANGE"*)
-        printf '%s\n' "$line"
-        return 0
-        ;;
-      *"BREAKING-CHANGE"*)
-        printf '%s\n' "$line"
-        return 0
-        ;;
-    esac
+    if [[ "$line" =~ $ZR_BREAKING_FOOTER_RE ]]; then
+      printf '%s\n' "${BASH_REMATCH[1]}"
+      return 0
+    fi
   done <<EOF
 $subject
 $body

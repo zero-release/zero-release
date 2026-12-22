@@ -82,7 +82,7 @@ For stricter reproducibility, pin a full version tag:
 - uses: zero-release/zero-release@v1.0.0
 ```
 
-**Inputs:** `dry-run`, `plugins`, `branches`, `prerelease-branches`, `tag-format`, `changelog-file`, `package-json`, `debug`. See [`action.yml`](https://github.com/zero-release/zero-release/blob/main/action.yml) for full descriptions.
+**Inputs:** `dry-run`, `plugins`, `branches`, `prerelease-branches`, `tag-format`, `changelog-file`, `package-json`, `resume`, `debug`. See [`action.yml`](https://github.com/zero-release/zero-release/blob/main/action.yml) for full descriptions.
 
 **Outputs:** `released`, `version`, `tag`, `bump`, `previous-version`, `previous-tag`, `channel`.
 
@@ -248,15 +248,15 @@ Default release rules follow Conventional Commits:
 | `fix:` / `fix(scope):` | `patch` |
 | `perf:` / `perf(scope):` | `patch` |
 | `type!:` / `type(scope)!:` | `major` |
-| `BREAKING CHANGE` / `BREAKING-CHANGE` | `major` |
+| `BREAKING CHANGE:` / `BREAKING-CHANGE:` at the start of a line | `major` |
 | `chore:` / `docs:` / `test:` | no release |
 | `major:` | no release by default |
 
 Breaking changes are detected from footer markers and bang syntax:
 
 ```text
-BREAKING CHANGE
-BREAKING-CHANGE
+BREAKING CHANGE: description
+BREAKING-CHANGE: description
 feat!: message
 feat(scope)!: message
 fix!: message
@@ -301,8 +301,9 @@ Publishing is deliberately explicit:
 | Action | Behavior |
 |---|---|
 | Create tag | Done locally unless `--no-tag` or `--dry-run` |
-| Push tag | Done with `git push origin "$tag"` unless `--no-push`, `--no-tag`, or `--dry-run` |
+| Push tag | Pushed atomically with the release commit, when there is one, unless `--no-push`, `--no-tag`, or `--dry-run` |
 | Push branch | Done only when the `git-commit` plugin created a release commit |
+| Resume | If publishing fails after the tag is pushed, rerun the failed GitHub Actions job. Already published targets are skipped; notifications are sent again. Outside a rerun, use `--resume` with the tagged commit checked out |
 | npm package | Done with `npm publish` when the `npm` plugin is enabled; stable releases use `latest`, prereleases use the channel as the dist-tag |
 | GitHub Release | Done with the GitHub Releases API when the `github-release` plugin is enabled |
 | Dry-run | Never creates commits, tags, pushes, or network calls |
@@ -339,6 +340,7 @@ Options:
   --debug
   --no-push
   --no-tag
+  --resume
   --branches main,master
   --plugins release-notes,changelog,package-json,github-release,npm
   --tag-format "v%s"
