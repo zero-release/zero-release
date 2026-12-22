@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 310" width="960" height="310" role="img" aria-labelledby="t d">
+<title id="t">Como um release que falhou é retomado</title>
+<desc id="d">Na primeira tentativa a tag é enviada, mas o npm falha e o GitHub Release não é criado. Ao rodar de novo, o job reaproveita a tag, publica no npm e cria o GitHub Release.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#a9b8d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="960" height="310" rx="20" fill="#0d1424"/>
+<text x="40" y="50" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#a9b8d8" font-weight="600" text-anchor="start" xml:space="preserve">Primeira tentativa</text>
+<rect x="40" y="66" width="256" height="74" rx="14" fill="#18223b" stroke="#3ddc97" stroke-width="2"/>
+<circle cx="72" cy="103" r="15" fill="#3ddc97"/><path d="M66 103 l4.5 5 l8 -9.5" fill="none" stroke="#0d1424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="102" y="99" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#f1f5ff" font-weight="700" text-anchor="start" xml:space="preserve">Tag no Git</text>
+<text x="102" y="123" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#a9b8d8" font-weight="400" text-anchor="start" xml:space="preserve">enviada</text>
+<path d="M302 103 H344" fill="none" stroke="#a9b8d8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="352" y="66" width="256" height="74" rx="14" fill="#18223b" stroke="#ff7b7b" stroke-width="2"/>
+<circle cx="384" cy="103" r="15" fill="#ff7b7b"/><path d="M379 98 l10 10 M389 98 l-10 10" fill="none" stroke="#0d1424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="414" y="99" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#f1f5ff" font-weight="700" text-anchor="start" xml:space="preserve">npm</text>
+<text x="414" y="123" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#a9b8d8" font-weight="400" text-anchor="start" xml:space="preserve">falhou</text>
+<path d="M614 103 H656" fill="none" stroke="#a9b8d8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="664" y="66" width="256" height="74" rx="14" fill="#18223b" stroke="#33446b" stroke-width="1.5"/>
+<circle cx="696" cy="103" r="14" fill="none" stroke="#a9b8d8" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="726" y="99" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#f1f5ff" font-weight="700" text-anchor="start" xml:space="preserve">GitHub Release</text>
+<text x="726" y="123" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#a9b8d8" font-weight="400" text-anchor="start" xml:space="preserve">nem começou</text>
+<text x="40" y="188" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#a9b8d8" font-weight="600" text-anchor="start" xml:space="preserve">Rodando o job de novo</text>
+<rect x="40" y="204" width="256" height="74" rx="14" fill="#18223b" stroke="#3ddc97" stroke-width="2"/>
+<circle cx="72" cy="241" r="15" fill="#3ddc97"/><path d="M66 241 l4.5 5 l8 -9.5" fill="none" stroke="#0d1424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="102" y="237" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#f1f5ff" font-weight="700" text-anchor="start" xml:space="preserve">Tag no Git</text>
+<text x="102" y="261" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#a9b8d8" font-weight="400" text-anchor="start" xml:space="preserve">reaproveitada</text>
+<path d="M302 241 H344" fill="none" stroke="#a9b8d8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="352" y="204" width="256" height="74" rx="14" fill="#18223b" stroke="#3ddc97" stroke-width="2"/>
+<circle cx="384" cy="241" r="15" fill="#3ddc97"/><path d="M378 241 l4.5 5 l8 -9.5" fill="none" stroke="#0d1424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="414" y="237" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#f1f5ff" font-weight="700" text-anchor="start" xml:space="preserve">npm</text>
+<text x="414" y="261" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#a9b8d8" font-weight="400" text-anchor="start" xml:space="preserve">publicado</text>
+<path d="M614 241 H656" fill="none" stroke="#a9b8d8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="664" y="204" width="256" height="74" rx="14" fill="#18223b" stroke="#3ddc97" stroke-width="2"/>
+<circle cx="696" cy="241" r="15" fill="#3ddc97"/><path d="M690 241 l4.5 5 l8 -9.5" fill="none" stroke="#0d1424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="726" y="237" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#f1f5ff" font-weight="700" text-anchor="start" xml:space="preserve">GitHub Release</text>
+<text x="726" y="261" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#a9b8d8" font-weight="400" text-anchor="start" xml:space="preserve">criado</text>
+</svg>
