@@ -41,7 +41,7 @@ flowchart TD
   prepare --> dryRun{Dry-run?}
   dryRun -- Yes --> preview[Preview only]
   dryRun -- No --> tag[Create annotated tag]
-  tag --> push[Push tag and optional release commit]
+  tag --> push[Push tag and optional release commit together]
   push --> publish[publish plugins]
   publish --> notify[notify plugins]
   notify --> success[success]
@@ -50,6 +50,8 @@ flowchart TD
 If no release-worthy commits are found, zero-release reports that no release was produced and skips release actions.
 
 If `--dry-run` is enabled, zero-release previews the release and skips mutations and network plugins.
+
+If publishing fails after the push, a GitHub Actions rerun or `--resume` continues from `publish`, using the notes stored in the tag. See [Recovering a failed release]({{ site.baseurl }}/guide/github-actions/#recovering-a-failed-release).
 
 ## Plugin order
 

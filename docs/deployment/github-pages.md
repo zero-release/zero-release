@@ -64,6 +64,13 @@ Use a fine-grained personal access token with:
 | Contents | Read and write |
 | Metadata | Read |
 
+Fine-grained tokens usually expire. When the workflow fails with `could not read Username for 'https://github.com'`, create a new token with the settings above, then run:
+
+```bash
+gh secret set DOCS_PUBLISH_TOKEN -R zero-release/zero-release
+gh workflow run docs-site.yml -R zero-release/zero-release
+```
+
 The workflow is `.github/workflows/docs-site.yml`. It runs on pushes to `main` when `docs/**` or the workflow itself changes. It can also be started manually from the Actions tab.
 
 The canonical Pages site should be configured in `zero-release/zero-release.github.io`, not from the `/docs` folder of the source repository.

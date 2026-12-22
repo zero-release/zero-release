@@ -61,7 +61,7 @@ jobs:
 
       - uses: zero-release/zero-release@v1
         with:
-          plugins: "release-notes,changelog,package-json,github-release"
+          plugins: "release-notes,github-release"
           branches: "main"
 ```
 

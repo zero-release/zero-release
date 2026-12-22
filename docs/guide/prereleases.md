@@ -23,7 +23,7 @@ In GitHub Actions:
   with:
     branches: "main"
     prerelease-branches: "alpha,beta,rc,next:beta"
-    plugins: "release-notes,changelog,package-json,github-release"
+    plugins: "release-notes,github-release"
 ```
 
 ## Branch to channel mapping
@@ -60,6 +60,8 @@ Existing prerelease tags are used to increment the prerelease number:
 1.3.0-alpha.2
 1.3.0-beta.1
 ```
+
+The previous release is the latest matching tag in the history of the current branch. Merge the stable branch into the prerelease branch after a stable release, so the next prerelease starts from it.
 
 For non-stable channels, the `github-release` plugin marks the GitHub Release as a prerelease. The `npm` plugin uses the channel as the npm dist-tag unless `ZERO_RELEASE_NPM_TAG` overrides it.
 

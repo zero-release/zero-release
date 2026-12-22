@@ -18,7 +18,7 @@ zero-release --debug
 zero-release --no-push
 zero-release --no-tag
 zero-release --branches main,master
-zero-release --plugins release-notes,changelog,package-json,github-release,npm
+zero-release --plugins release-notes,changelog,package-json,git-commit,npm,github-release
 zero-release --tag-format "v%s"
 zero-release --changelog-file CHANGELOG.md
 zero-release --package-json package.json
@@ -56,6 +56,6 @@ zero-release doctor
 zero-release doctor --json
 ```
 
-Doctor checks Bash, Git, repository state, tag availability, branch detection, branch allowlists, remote/provider detection, plugin names, optional network plugin requirements and secrets, GitHub pull request safety, and whether dry-run would be defaulted.
+Doctor checks Bash, Git, repository state, tag availability, full Git history, branch detection, branch allowlists, remote/provider detection, plugin names, optional network plugin requirements and secrets, GitHub pull request safety, and whether dry-run would be defaulted.
 
 Doctor does not perform release actions.

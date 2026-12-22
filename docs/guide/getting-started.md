@@ -60,11 +60,13 @@ For most projects, start with:
 - uses: zero-release/zero-release@v1
   id: release
   with:
-    plugins: "release-notes,changelog,package-json,github-release"
+    plugins: "release-notes,github-release"
     branches: "main"
 ```
 
-This setup generates release notes, updates `CHANGELOG.md`, updates a top-level `package.json` version if present, creates and pushes the Git tag, and publishes a GitHub Release.
+This setup generates release notes, creates and pushes the Git tag, and publishes a GitHub Release. It works for any project and does not change files.
+
+To also keep a `CHANGELOG.md` or a `package.json` version in the repository, see [Committing release files]({{ site.baseurl }}/guide/github-actions/#committing-release-files).
 
 ## Configuration model
 

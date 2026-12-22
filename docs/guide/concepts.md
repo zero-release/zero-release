@@ -16,6 +16,8 @@ A Git tag is a Git reference that points to a commit. zero-release creates annot
 v1.2.3 -> commit abc123
 ```
 
+To find the previous version, zero-release only considers tags in the history of the current branch. A `v2.0.0` tag on an unmerged branch does not affect releases from `main`.
+
 A GitHub Release is platform metadata attached to a Git tag. It can have a title, body, assets, and prerelease state. It is created only when the `github-release` plugin is enabled.
 
 ```mermaid

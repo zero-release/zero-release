@@ -80,6 +80,10 @@ Override the dist-tag with `ZERO_RELEASE_NPM_TAG`.
 | `ZERO_RELEASE_NPM_REGISTRY` | empty | Optional `npm publish --registry` value |
 | `ZERO_RELEASE_NPM_PACKAGE` | empty | Optional package spec, folder, or tarball to pass to `npm publish` |
 
+## Retrying a failed publish
+
+If publishing fails after the tag is pushed, fix the cause and rerun the failed job. If the version is already on the registry, the plugin skips it and the release continues.
+
 ## Notes
 
 The plugin does not manage `NPM_TOKEN`. Configure npm Trusted Publishing on npmjs.com and grant the workflow `id-token: write`.

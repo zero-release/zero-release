@@ -58,7 +58,9 @@ The core always creates a release notes file before `prepare` and `publish`.
 
 `changelog`, `package-json`, and `git-commit` can change the working tree.
 
-`git-commit` should be enabled when you want zero-release to commit changed release assets before the tag is created.
+Enable `git-commit` with `changelog` or `package-json`. Without it, their changes stay uncommitted and are not part of the tag.
+
+`package-json` fails when `package.json` does not exist.
 
 ## Network plugins
 
@@ -79,7 +81,13 @@ Network plugin secrets are not required for dry-run or no-release runs. They are
 For a typical GitHub repository:
 
 ```bash
-zero-release --plugins release-notes,changelog,package-json,github-release
+zero-release --plugins release-notes,github-release
+```
+
+To commit a changelog to the repository:
+
+```bash
+zero-release --plugins release-notes,changelog,git-commit,github-release
 ```
 
 For an npm package with trusted publishing:
@@ -91,5 +99,5 @@ zero-release --plugins release-notes,changelog,package-json,git-commit,npm,githu
 For preview-only CI:
 
 ```bash
-zero-release --dry-run --plugins release-notes,changelog,package-json,github-release
+zero-release --dry-run --plugins release-notes,github-release
 ```
