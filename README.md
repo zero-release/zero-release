@@ -2,58 +2,28 @@
 
 # 0️⃣🚀 zero-release
 
-**Zero-runtime-dependency semantic release automation for GitHub Actions, written in Bash and based on Conventional Commits.**
+**Semantic releases for GitHub Actions. No packages to install, and small enough to read.**
 
 [![tests](https://github.com/zero-release/zero-release/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/zero-release/zero-release/actions/workflows/tests.yml)
-![Bash](https://img.shields.io/badge/bash-CLI-4EAA25?logo=gnubash&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-composite%20action-2088FF?logo=githubactions&logoColor=white)
-![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white)
-![runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-zero-brightgreen)
-![jq](https://img.shields.io/badge/jq-not%20required-lightgrey)
+[![release](https://img.shields.io/github/v/release/zero-release/zero-release?color=3ddc97)](https://github.com/zero-release/zero-release/releases)
+[![license](https://img.shields.io/github/license/zero-release/zero-release)](LICENSE)
+
+[Documentation](https://zero-release.github.io/) · [Getting started](https://zero-release.github.io/guide/getting-started/) · [Comparison](https://zero-release.github.io/guide/comparison/) · [Marketplace](https://github.com/marketplace/actions/zero-release)
 
 </div>
 
-`zero-release` analyzes Conventional Commits, calculates the next SemVer version, creates Git tags, generates release notes, and runs explicit publish/notify plugins. It is built for repositories that want release automation in CI without installing Node packages, `jq`, Python, `gh`, or a runtime dependency tree.
+![Commits go into zero-release, which calculates the next version and creates a Git tag, a GitHub Release, and an optional npm package](docs/assets/images/flow.svg)
 
-It is semantic-release inspired, not semantic-release compatible. Configuration is explicit through CLI flags, action inputs, and environment variables; `.releaserc` and package-manager installs are intentionally out of scope for the core.
+## Quick start
 
-### [Read the docs ->](https://zero-release.github.io/)
-
-## Install
-
-Run it directly from this repository:
-
-```bash
-./bin/zero-release --dry-run
-```
-
-Or add `bin/` to `PATH`:
-
-```bash
-export PATH="$PWD/bin:$PATH"
-zero-release --dry-run
-```
-
-You'll get the next release decision from your Git history and Conventional Commit messages. Use `--json` for machine-readable output, or `doctor` to check whether the repository is ready to release.
-
-```bash
-zero-release analyze --json
-zero-release doctor --json
-```
-
-An optional compatibility wrapper exists at `bin/semantic-release`, but new documentation and workflows should use `zero-release`.
-
-## GitHub Actions
-
-A composite action ships with this repository. Drop it into `.github/workflows/release.yml`:
+Create `.github/workflows/release.yml`:
 
 ```yaml
 name: release
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
 
 permissions:
   contents: write
@@ -61,18 +31,60 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
       - uses: zero-release/zero-release@v1
-        id: release
         with:
           plugins: "release-notes,github-release"
           branches: "main"
 ```
+
+Push a commit such as `feat: add gift cards` to `main`. zero-release creates the tag and a GitHub Release with the notes.
+
+## Why zero-release
+
+A release job can push tags and publish packages, so every dependency it installs gets that access too. zero-release is about 2,500 lines of Bash with no packages to install. You can read all of it, then pin it to a commit.
+
+![Installed size: semantic-release 70 MB in 427 npm packages, release-please action 4 MB in one JavaScript file, zero-release 0.07 MB of Bash](docs/assets/images/footprint.svg)
+
+Measured in December 2026. See [how it was measured and when to choose another tool](https://zero-release.github.io/guide/comparison/).
+
+## How versions are chosen
+
+![Starting from 1.4.2, a fix creates 1.4.3, a feat creates 1.5.0, and a breaking change creates 2.0.0](docs/assets/images/versions.svg)
+
+Commits such as `docs:` and `chore:` do not create a release. See the [release rules](#release-rules).
+
+## If publishing fails
+
+Rerun the failed job. zero-release reuses the tag it already pushed and publishes only what is missing.
+
+![The first attempt pushes the tag but fails on npm. Rerunning the job reuses the tag, publishes to npm, and creates the GitHub Release](docs/assets/images/recovery.svg)
+
+Notifications are the exception: they are sent again.
+
+## Try it locally
+
+A dry run shows the next release without changing anything. It needs Git and Bash 4.4 or later; macOS includes an older Bash, so install a current one first.
+
+```bash
+git clone https://github.com/zero-release/zero-release.git
+cd your-project
+../zero-release/bin/zero-release --dry-run
+```
+
+![Dry run output showing next version 1.5.0 and its release notes](docs/assets/images/dry-run.svg)
+
+Use `--json` for machine-readable output, or `doctor` to check whether a repository is ready to release.
+
+## Who uses it
+
+The author releases nine public repositories with it, including [Gitkut](https://github.com/teles/gitkut), [Pairmodoro](https://github.com/teles/pairmodoro), and [visual-csp](https://github.com/teles/visual-csp). If you use it too, open a pull request to add your project.
+
+## GitHub Actions
 
 `fetch-depth: 0` gives `zero-release` the tags and commit history it needs. `contents: write` allows it to push the new tag, and lets the `github-release` plugin create a GitHub Release when enabled.
 
@@ -207,7 +219,7 @@ Branch/channel prerelease support is intentionally simple. More advanced semanti
 
 ## Configuration
 
-There is no project config file loader. No `.releaserc`, `.releaserc.json`, `.releaserc.yml`, or `package.json#release` is read or executed.
+zero-release is inspired by semantic-release, but it is not compatible with it. There is no project config file loader. No `.releaserc`, `.releaserc.json`, `.releaserc.yml`, or `package.json#release` is read or executed.
 
 Configure the CLI with flags:
 
@@ -489,4 +501,4 @@ Run tests:
 bats tests/unit/*.bats tests/integration/*.bats
 ```
 
-Find a bug or want to propose a feature? Open an issue or pull request in this repository.
+Found a bug or want to propose a feature? Read the [contributing guide](CONTRIBUTING.md) first.

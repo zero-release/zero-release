@@ -1,0 +1,31 @@
+name: Bug report
+description: Something failed or produced the wrong release
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Workflow or command
+      description: The zero-release step from your workflow, or the command you ran. Remove secrets.
+      render: yaml
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: The error, or the output of `zero-release --dry-run --debug`. Remove secrets.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: zero-release version
+      placeholder: v1.3.1
+    validations:
+      required: true

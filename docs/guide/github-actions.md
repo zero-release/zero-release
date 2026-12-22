@@ -189,6 +189,8 @@ When developing zero-release itself, use the local action path:
 
 If publishing fails after the tag is pushed, fix the cause and rerun the failed job with **Re-run failed jobs**. The rerun finds the tag from the first attempt and finishes the release:
 
+![The first attempt pushes the tag but fails on npm. Rerunning the job reuses the tag, publishes to npm, and creates the GitHub Release]({{ site.baseurl }}/assets/images/recovery.svg)
+
 - npm versions and GitHub Releases that already exist are skipped;
 - notification plugins run again, so a message can be sent twice.
 

@@ -8,6 +8,8 @@ nav_order: 6
 
 zero-release uses Conventional Commit style messages to decide whether a release is needed and which SemVer bump to apply.
 
+![Starting from 1.4.2, a fix creates 1.4.3, a feat creates 1.5.0, and a breaking change creates 2.0.0]({{ site.baseurl }}/assets/images/versions.svg)
+
 ## Defaults
 
 | Commit pattern | Release type |

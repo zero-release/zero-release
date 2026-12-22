@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 310" width="960" height="310" role="img" aria-labelledby="t d">
+<title id="t">How commits change the version</title>
+<desc id="d">Starting from version 1.4.2, a fix creates 1.4.3, a feat creates 1.5.0, and a breaking change creates 2.0.0.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#a9b8d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="960" height="310" rx="20" fill="#0d1424"/>
+<text x="480" y="50" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" fill="#a9b8d8" font-weight="400" text-anchor="middle" xml:space="preserve">Starting from <tspan font-family="ui-monospace,Menlo,Consolas,monospace" fill="#f1f5ff" font-weight="700">1.4.2</tspan></text>
+<rect x="40" y="82" width="280" height="196" rx="14" fill="#18223b" stroke="#7db0ff" stroke-width="2"/>
+<text x="180" y="126" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" fill="#7db0ff" font-weight="700" text-anchor="middle" xml:space="preserve">fix:</text>
+<text x="180" y="186" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="44" fill="#f1f5ff" font-weight="700" text-anchor="middle" xml:space="preserve">1.4.<tspan fill="#7db0ff">3</tspan></text>
+<text x="180" y="226" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" fill="#f1f5ff" font-weight="700" text-anchor="middle" xml:space="preserve">Patch</text>
+<text x="180" y="254" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" fill="#a9b8d8" font-weight="400" text-anchor="middle" xml:space="preserve">A bug is fixed</text>
+<rect x="340" y="82" width="280" height="196" rx="14" fill="#18223b" stroke="#3ddc97" stroke-width="2"/>
+<text x="480" y="126" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" fill="#3ddc97" font-weight="700" text-anchor="middle" xml:space="preserve">feat:</text>
+<text x="480" y="186" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="44" fill="#f1f5ff" font-weight="700" text-anchor="middle" xml:space="preserve">1.<tspan fill="#3ddc97">5</tspan>.0</text>
+<text x="480" y="226" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" fill="#f1f5ff" font-weight="700" text-anchor="middle" xml:space="preserve">Minor</text>
+<text x="480" y="254" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" fill="#a9b8d8" font-weight="400" text-anchor="middle" xml:space="preserve">Something new</text>
+<rect x="640" y="82" width="280" height="196" rx="14" fill="#18223b" stroke="#ffc857" stroke-width="2"/>
+<text x="780" y="126" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" fill="#ffc857" font-weight="700" text-anchor="middle" xml:space="preserve">feat!:</text>
+<text x="780" y="186" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="44" fill="#f1f5ff" font-weight="700" text-anchor="middle" xml:space="preserve"><tspan fill="#ffc857">2</tspan>.0.0</text>
+<text x="780" y="226" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" fill="#f1f5ff" font-weight="700" text-anchor="middle" xml:space="preserve">Major</text>
+<text x="780" y="254" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" fill="#a9b8d8" font-weight="400" text-anchor="middle" xml:space="preserve">Something breaks</text>
+</svg>

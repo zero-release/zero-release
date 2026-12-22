@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Troubleshooting guide
+    url: https://zero-release.github.io/guide/troubleshooting/
+    about: Check common release problems and their fixes.
