@@ -113,7 +113,7 @@ zr_npm_verify_publish() {
 }
 
 zr_npm_publish() {
-  local dist_tag access registry package_spec
+  local dist_tag access registry package_spec output status
   local -a args
 
   if [ "${ZERO_RELEASE_DRY_RUN:-false}" = "true" ]; then
@@ -142,7 +142,20 @@ zr_npm_publish() {
   fi
 
   printf 'npm: publishing with dist-tag %s\n' "$dist_tag"
-  npm "${args[@]}"
+  if [ "${ZERO_RELEASE_RESUMING:-false}" != "true" ]; then
+    npm "${args[@]}"
+    return $?
+  fi
+
+  # A resumed release may already be on the registry.
+  status=0
+  output="$(npm "${args[@]}" 2>&1)" || status=$?
+  printf '%s\n' "$output"
+  if [ "$status" -ne 0 ] && [[ "$output" == *"cannot publish over"* ]]; then
+    printf 'npm: this version is already published; skipping\n'
+    return 0
+  fi
+  return "$status"
 }
 
 case "$hook" in

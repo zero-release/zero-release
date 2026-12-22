@@ -27,3 +27,13 @@ jobs:
           dry-run: "false"
           branches: "main"
           plugins: "release-notes,changelog,git-commit,github-release"
+
+      # Keeps the documented @v1 reference on the latest v1.x.y release.
+      - name: Update major version tag
+        if: steps.release.outputs.released == 'true' && steps.release.outputs.channel == 'stable'
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          major_tag="${RELEASE_TAG%%.*}"
+          git tag -f "$major_tag" "${RELEASE_TAG}^{commit}"
+          git push -f origin "refs/tags/$major_tag"

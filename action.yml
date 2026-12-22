@@ -35,6 +35,10 @@ inputs:
     description: package.json path for the package-json plugin.
     required: false
     default: "package.json"
+  resume:
+    description: Finish publishing a release whose tag was already pushed. "auto" does this when the workflow run is a rerun; "true" always tries; "false" never does.
+    required: false
+    default: "auto"
   debug:
     description: Enable debug logging.
     required: false
@@ -76,6 +80,7 @@ runs:
         ZERO_RELEASE_ACTION_TAG_FORMAT: ${{ inputs.tag-format }}
         ZERO_RELEASE_ACTION_CHANGELOG_FILE: ${{ inputs.changelog-file }}
         ZERO_RELEASE_ACTION_PACKAGE_JSON: ${{ inputs.package-json }}
+        ZERO_RELEASE_RESUME: ${{ inputs.resume }}
         ZERO_RELEASE_ACTION_DEBUG: ${{ inputs.debug }}
         GITHUB_TOKEN: ${{ github.token }}
       run: |

@@ -131,8 +131,10 @@ zr_validate_tag_name() {
   git check-ref-format "refs/tags/$tag" >/dev/null 2>&1
 }
 
+# Only tags reachable from HEAD count. The optional last argument is ignored.
 zr_find_latest_stable_tag() {
   local format="$1"
+  local exclude="${2-}"
   local prefix suffix pattern tag version
   local best_version="0.0.0"
   local best_tag=""
@@ -142,6 +144,9 @@ zr_find_latest_stable_tag() {
   pattern="${prefix}*${suffix}"
 
   while IFS= read -r tag; do
+    if [ -n "$exclude" ] && [ "$tag" = "$exclude" ]; then
+      continue
+    fi
     version="$(zr_extract_version_from_tag "$format" "$tag" 2>/dev/null || true)"
     if zr_validate_stable_semver "$version"; then
       if [ "$(zr_compare_stable_versions "$version" "$best_version")" = "1" ]; then
@@ -149,7 +154,7 @@ zr_find_latest_stable_tag() {
         best_tag="$tag"
       fi
     fi
-  done < <(git tag --list "$pattern" 2>/dev/null || true)
+  done < <(git tag --merged HEAD --list "$pattern" 2>/dev/null || true)
 
   printf '%s\t%s\n' "$best_version" "$best_tag"
 }
@@ -183,6 +188,7 @@ zr_next_prerelease_number() {
 zr_find_latest_prerelease_tag() {
   local format="$1"
   local identifier="$2"
+  local exclude="${3-}"
   local prefix suffix pattern tag version base suffix_part number
   local best_version=""
   local best_tag=""
@@ -195,6 +201,9 @@ zr_find_latest_prerelease_tag() {
   pattern="${prefix}*-${identifier}.*${suffix}"
 
   while IFS= read -r tag; do
+    if [ -n "$exclude" ] && [ "$tag" = "$exclude" ]; then
+      continue
+    fi
     version="$(zr_extract_version_from_tag "$format" "$tag" 2>/dev/null || true)"
     case "$version" in
       *-"$identifier".*)
@@ -216,7 +225,7 @@ zr_find_latest_prerelease_tag() {
         fi
         ;;
     esac
-  done < <(git tag --list "$pattern" 2>/dev/null || true)
+  done < <(git tag --merged HEAD --list "$pattern" 2>/dev/null || true)
 
   printf '%s\t%s\n' "$best_version" "$best_tag"
 }

@@ -16,7 +16,7 @@ zero-release uses Conventional Commit style messages to decide whether a release
 | `fix:` / `fix(scope):` | `patch` |
 | `perf:` / `perf(scope):` | `patch` |
 | `type!:` / `type(scope)!:` | `major` |
-| `BREAKING CHANGE` / `BREAKING-CHANGE` | `major` |
+| `BREAKING CHANGE:` / `BREAKING-CHANGE:` at the start of a line | `major` |
 | `chore:` / `docs:` / `test:` | no release |
 | `major:` | no release by default |
 
@@ -25,8 +25,8 @@ zero-release uses Conventional Commit style messages to decide whether a release
 Breaking changes are detected from:
 
 ```text
-BREAKING CHANGE
-BREAKING-CHANGE
+BREAKING CHANGE: description
+BREAKING-CHANGE: description
 feat!: message
 feat(scope)!: message
 fix!: message

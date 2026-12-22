@@ -16,6 +16,12 @@ for file in bin/zero-release bin/semantic-release lib/*.sh plugins/*/plugin; do
 done
 ```
 
+CI also runs ShellCheck:
+
+```bash
+shellcheck --severity=error bin/* lib/*.sh plugins/*/plugin
+```
+
 ## Run tests
 
 ```bash

@@ -19,6 +19,8 @@ ZR_JSON="false"
 ZR_DEBUG="${ZERO_RELEASE_DEBUG:-false}"
 ZR_NO_PUSH="${ZERO_RELEASE_NO_PUSH:-false}"
 ZR_NO_TAG="${ZERO_RELEASE_NO_TAG:-false}"
+ZR_RESUME="${ZERO_RELEASE_RESUME:-auto}"
+ZR_RESUME_TAG=""
 ZR_BRANCHES="${ZERO_RELEASE_BRANCHES:-main,master}"
 ZR_PRERELEASE_BRANCHES="${ZERO_RELEASE_PRERELEASE_BRANCHES:-}"
 ZR_PLUGINS="${ZERO_RELEASE_PLUGINS:-release-notes}"
@@ -74,6 +76,7 @@ Options:
   --debug
   --no-push
   --no-tag
+  --resume
   --branches main,master
   --plugins release-notes,changelog,package-json,github-release,npm
   --tag-format "v%s"
@@ -304,6 +307,19 @@ zr_validate_plugins() {
   IFS="$old_ifs"
 }
 
+zr_require_option_value() {
+  if [ "$#" -lt 2 ]; then
+    printf 'Missing value for option: %s\n' "$1" >&2
+    exit 1
+  fi
+  case "$2" in
+    --*)
+      printf 'Missing value for option: %s\n' "$1" >&2
+      exit 1
+      ;;
+  esac
+}
+
 zr_parse_args() {
   if [ "${1-}" = "analyze" ] || [ "${1-}" = "doctor" ]; then
     ZR_COMMAND="$1"
@@ -332,31 +348,42 @@ zr_parse_args() {
         ZR_NO_TAG="true"
         shift
         ;;
+      --resume)
+        ZR_RESUME="true"
+        shift
+        ;;
       --branches)
+        zr_require_option_value "$@"
         ZR_BRANCHES="${2-}"
         shift 2
         ;;
       --plugins)
+        zr_require_option_value "$@"
         ZR_PLUGINS="${2-}"
         shift 2
         ;;
       --tag-format)
+        zr_require_option_value "$@"
         ZR_TAG_FORMAT="${2-}"
         shift 2
         ;;
       --changelog-file)
+        zr_require_option_value "$@"
         ZR_CHANGELOG_FILE="${2-}"
         shift 2
         ;;
       --package-json)
+        zr_require_option_value "$@"
         ZR_PACKAGE_JSON="${2-}"
         shift 2
         ;;
       --prerelease-branches)
+        zr_require_option_value "$@"
         ZR_PRERELEASE_BRANCHES="${2-}"
         shift 2
         ;;
       --prerelease-branch)
+        zr_require_option_value "$@"
         if [ -n "$ZR_PRERELEASE_BRANCHES" ]; then
           ZR_PRERELEASE_BRANCHES="${ZR_PRERELEASE_BRANCHES},${2-}"
         else
@@ -420,6 +447,13 @@ zr_classify_branch() {
 }
 
 zr_setup() {
+  case "$ZR_RESUME" in
+    true|false|auto) ;;
+    *)
+      printf 'Invalid resume mode: %s (expected auto, true, or false)\n' "$ZR_RESUME" >&2
+      exit 1
+      ;;
+  esac
   if ! zr_validate_tag_format "$ZR_TAG_FORMAT"; then
     printf 'Invalid tag format: %s\n' "$ZR_TAG_FORMAT" >&2
     exit 1
@@ -449,6 +483,11 @@ zr_export_context() {
   export ZERO_RELEASE_DRY_RUN="$ZR_DRY_RUN"
   export ZERO_RELEASE_NO_PUSH="$ZR_NO_PUSH"
   export ZERO_RELEASE_NO_TAG="$ZR_NO_TAG"
+  if [ -n "$ZR_RESUME_TAG" ]; then
+    export ZERO_RELEASE_RESUMING="true"
+  else
+    export ZERO_RELEASE_RESUMING="false"
+  fi
   export ZERO_RELEASE_CURRENT_BRANCH="$ZR_CURRENT_BRANCH"
   export ZERO_RELEASE_CHANNEL="$ZR_CHANNEL"
   export ZERO_RELEASE_PROVIDER="$ZR_PROVIDER"
@@ -489,6 +528,60 @@ zr_verify_core() {
   fi
 }
 
+zr_resume_requested() {
+  if [ "$ZR_COMMAND" != "release" ] || [ "$ZR_DRY_RUN" = "true" ] ||
+    [ "$ZR_NO_TAG" = "true" ] || [ "$ZR_NO_PUSH" = "true" ]; then
+    return 1
+  fi
+  case "$ZR_RESUME" in
+    true) return 0 ;;
+    auto) [[ "${GITHUB_RUN_ATTEMPT:-1}" =~ ^[0-9]+$ ]] && [ "${GITHUB_RUN_ATTEMPT:-1}" -gt 1 ] ;;
+    *) return 1 ;;
+  esac
+}
+
+# Finds the release tag a previous attempt created for HEAD. With git-commit,
+# a rerun checks out the parent of the tagged release commit.
+zr_find_resume_tag() {
+  local head tag type target parent subject version found=""
+
+  head="$(git rev-parse HEAD)" || return 1
+  while IFS=$'\037' read -r tag type target parent subject; do
+    [ "$type" = "tag" ] || continue
+    version="$(zr_extract_version_from_tag "$ZR_TAG_FORMAT" "$tag" 2>/dev/null || true)"
+    zr_validate_semver "$version" || continue
+    if [ "$ZR_BRANCH_KIND" = "prerelease" ]; then
+      [ "${version#*-}" = "${ZR_CHANNEL}.${version##*.}" ] || continue
+    else
+      zr_validate_stable_semver "$version" || continue
+    fi
+    if [ "$target" = "$head" ] ||
+      { [ "$parent" = "$head" ] && [ "$subject" = "chore(release): $tag [skip ci]" ]; }; then
+      found="$tag"
+    fi
+  done < <(git for-each-ref --sort=version:refname \
+    --format='%(refname:strip=2)%1f%(objecttype)%1f%(*objectname)%1f%(*parent)%1f%(*subject)' refs/tags)
+
+  [ -n "$found" ] || return 1
+  printf '%s\n' "$found"
+}
+
+zr_start_resume() {
+  zr_resume_requested || return 0
+  ZR_RESUME_TAG="$(zr_find_resume_tag || true)"
+  [ -n "$ZR_RESUME_TAG" ] || return 0
+
+  if ! git ls-remote --exit-code origin "refs/tags/$ZR_RESUME_TAG" >/dev/null; then
+    printf 'Cannot resume %s: the tag was not found on origin\n' "$ZR_RESUME_TAG" >&2
+    exit 1
+  fi
+  if ! git merge --quiet --ff-only "refs/tags/$ZR_RESUME_TAG" >/dev/null; then
+    printf 'Cannot resume %s: could not fast-forward to the release commit\n' "$ZR_RESUME_TAG" >&2
+    exit 1
+  fi
+  zr_log "Resuming publication of $ZR_RESUME_TAG"
+}
+
 zr_analyze_release() {
   local latest prerelease_latest number base_version analysis_previous_tag
   local stable_previous_version stable_previous_tag prerelease_previous_version prerelease_previous_tag
@@ -496,18 +589,25 @@ zr_analyze_release() {
 
   ZR_CURRENT_BRANCH="$(zr_current_branch)"
   zr_verify_core
+  zr_start_resume
 
-  latest="$(zr_find_latest_stable_tag "$ZR_TAG_FORMAT")"
+  latest="$(zr_find_latest_stable_tag "$ZR_TAG_FORMAT" "$ZR_RESUME_TAG")"
   IFS=$'\t' read -r stable_previous_version stable_previous_tag <<EOF
 $latest
 EOF
+
+  if [ -z "$stable_previous_tag" ] && [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
+    printf 'Shallow clone without a reachable release tag: cannot calculate the next version.\n' >&2
+    printf 'Use actions/checkout with fetch-depth: 0, or run: git fetch --unshallow --tags\n' >&2
+    exit 1
+  fi
 
   ZR_PREVIOUS_VERSION="$stable_previous_version"
   ZR_PREVIOUS_TAG="$stable_previous_tag"
   analysis_previous_tag="$stable_previous_tag"
 
   if [ "$ZR_BRANCH_KIND" = "prerelease" ]; then
-    prerelease_latest="$(zr_find_latest_prerelease_tag "$ZR_TAG_FORMAT" "$ZR_CHANNEL")"
+    prerelease_latest="$(zr_find_latest_prerelease_tag "$ZR_TAG_FORMAT" "$ZR_CHANNEL" "$ZR_RESUME_TAG")"
     IFS=$'\t' read -r prerelease_previous_version prerelease_previous_tag <<EOF
 $prerelease_latest
 EOF
@@ -529,6 +629,7 @@ EOF
   if [ -z "$ZR_BUMP" ]; then
     ZR_RELEASED="false"
     ZR_REASON="No release-worthy commits found"
+    ZR_RESUME_TAG=""
     return 0
   fi
 
@@ -545,6 +646,9 @@ EOF
     ZR_NEXT_VERSION="${base_version}-${ZR_CHANNEL}.${number}"
   else
     ZR_NEXT_VERSION="$base_version"
+  fi
+  if [ -n "$ZR_RESUME_TAG" ]; then
+    ZR_NEXT_VERSION="$(zr_extract_version_from_tag "$ZR_TAG_FORMAT" "$ZR_RESUME_TAG")"
   fi
 
   if ! zr_validate_semver "$ZR_NEXT_VERSION"; then
@@ -572,7 +676,10 @@ zr_generate_notes() {
   ZR_NOTES_FILE="$(mktemp)"
   zr_export_context
 
-  if zr_plugin_enabled "release-notes"; then
+  if [ -n "$ZR_RESUME_TAG" ]; then
+    git for-each-ref --format='%(contents:subject)%0a%0a%(contents:body)' \
+      "refs/tags/$ZR_RESUME_TAG" > "$ZR_NOTES_FILE" || return $?
+  elif zr_plugin_enabled "release-notes"; then
     zr_run_hook "generate-notes" || return $?
   else
     zr_generate_release_notes_file "$ZR_NOTES_FILE" "$ZR_NEXT_VERSION" "$ZR_PREVIOUS_TAG" "$ZR_NEXT_TAG" "$ZR_REPOSITORY_URL" "$ZR_COMPARE_URL"
@@ -580,11 +687,14 @@ zr_generate_notes() {
 }
 
 zr_verify_release() {
-  if [ "$ZR_RELEASED" != "true" ]; then
+  if [ "$ZR_RELEASED" != "true" ] || [ -n "$ZR_RESUME_TAG" ]; then
     return 0
   fi
   if git rev-parse -q --verify "refs/tags/$ZR_NEXT_TAG" >/dev/null 2>&1; then
     printf 'Tag already exists: %s\n' "$ZR_NEXT_TAG" >&2
+    if ! git merge-base --is-ancestor "refs/tags/$ZR_NEXT_TAG" HEAD 2>/dev/null; then
+      printf 'It is not part of the history of %s. Merge the tagged commit, or delete the tag if that release was never completed.\n' "$ZR_CURRENT_BRANCH" >&2
+    fi
     exit 1
   fi
 }
@@ -592,7 +702,7 @@ zr_verify_release() {
 zr_prepare_release() {
   local before_head after_head
 
-  if [ "$ZR_DRY_RUN" = "true" ]; then
+  if [ "$ZR_DRY_RUN" = "true" ] || [ -n "$ZR_RESUME_TAG" ]; then
     return 0
   fi
   before_head="$(git rev-parse HEAD)" || return $?
@@ -606,22 +716,52 @@ zr_prepare_release() {
   zr_export_context
 }
 
+# Pushes the tag and the release commit together, so neither lands alone.
+zr_push_release() {
+  local refs=()
+
+  if [ "$ZR_NO_TAG" != "true" ]; then
+    refs+=("refs/tags/$ZR_NEXT_TAG")
+  fi
+  if [ "$ZR_RELEASE_COMMIT_CREATED" = "true" ]; then
+    refs+=("HEAD:refs/heads/${ZR_CURRENT_BRANCH}")
+  fi
+  [ "${#refs[@]}" -gt 0 ] || return 0
+
+  if git push --atomic origin "${refs[@]}"; then
+    return 0
+  fi
+
+  printf 'Push failed; nothing was released.\n' >&2
+  if [ "$ZR_NO_TAG" != "true" ]; then
+    git tag -d "$ZR_NEXT_TAG" >/dev/null || true
+  fi
+  if [ "$ZR_RELEASE_COMMIT_CREATED" = "true" ]; then
+    printf 'The local release commit %s was kept. Remove it and update the branch before retrying.\n' \
+      "$(git rev-parse --short HEAD)" >&2
+  fi
+  return 1
+}
+
 zr_publish_release() {
   if [ "$ZR_DRY_RUN" = "true" ]; then
     return 0
   fi
-  if [ "$ZR_NO_TAG" != "true" ]; then
-    git tag -a "$ZR_NEXT_TAG" -F "$ZR_NOTES_FILE" || return $?
-  fi
-  if [ "$ZR_NO_PUSH" != "true" ]; then
+  if [ -z "$ZR_RESUME_TAG" ]; then
     if [ "$ZR_NO_TAG" != "true" ]; then
-      git push origin "$ZR_NEXT_TAG" || return $?
+      # The default cleanup mode would drop Markdown headings as comments.
+      git tag -a "$ZR_NEXT_TAG" --cleanup=verbatim -F "$ZR_NOTES_FILE" || return $?
     fi
-    if [ "$ZR_RELEASE_COMMIT_CREATED" = "true" ]; then
-      git push origin "HEAD:${ZR_CURRENT_BRANCH}" || return $?
+    if [ "$ZR_NO_PUSH" != "true" ]; then
+      zr_push_release || return $?
     fi
   fi
-  zr_run_hook "publish" || return $?
+  if ! zr_run_hook "publish"; then
+    if [ "$ZR_NO_TAG" != "true" ] && [ "$ZR_NO_PUSH" != "true" ]; then
+      printf 'Tag %s is already pushed. Rerun the failed GitHub Actions job, or use --resume, to finish publishing.\n' "$ZR_NEXT_TAG" >&2
+    fi
+    return 1
+  fi
 }
 
 zr_notify_release() {
@@ -722,6 +862,8 @@ zr_print_release_text() {
 
   if [ "$ZR_DRY_RUN" = "true" ]; then
     zr_print_dry_run_text
+  elif [ -n "$ZR_RESUME_TAG" ]; then
+    printf 'Resumed %s (%s)\n' "$ZR_NEXT_TAG" "$ZR_CHANNEL"
   else
     printf 'Released %s (%s)\n' "$ZR_NEXT_TAG" "$ZR_CHANNEL"
   fi
@@ -784,13 +926,15 @@ zr_doctor() {
   local bash_ok="true" git_ok="false" repo_ok="false" tags_ok="false" branch_ok="false"
   local allowed_ok="false" remote_ok="false" provider_ok="false" plugins_ok="true"
   local network_ok="true" pr_safety="$ZR_GITHUB_PR_SAFETY" dry_default="false"
-  local branch repo provider tags plugin detail
+  local history_ok="false"
+  local branch repo provider tags
 
   command -v git >/dev/null 2>&1 && git_ok="true"
   git rev-parse --is-inside-work-tree >/dev/null 2>&1 && repo_ok="true"
   if [ "$repo_ok" = "true" ]; then
     tags="$(git tag --list 2>/dev/null | awk 'END { print NR }')"
     [ "${tags:-0}" -gt 0 ] && tags_ok="true"
+    [ "$(git rev-parse --is-shallow-repository)" = "false" ] && history_ok="true"
     branch="$(zr_current_branch)"
     if [ -n "$branch" ] && [ "$branch" != "HEAD" ]; then
       branch_ok="true"
@@ -835,6 +979,7 @@ zr_doctor() {
     zr_doctor_json_check "git" "$git_ok" "$(command -v git 2>/dev/null || true)"
     zr_doctor_json_check "gitRepository" "$repo_ok" "$PWD"
     zr_doctor_json_check "tagsAvailable" "$tags_ok" "${tags:-0} tag(s)"
+    zr_doctor_json_check "fullHistory" "$history_ok" "$([ "$history_ok" = "true" ] && printf 'ok' || printf 'shallow clone or no repository')"
     zr_doctor_json_check "currentBranch" "$branch_ok" "$branch"
     zr_doctor_json_check "branchAllowed" "$allowed_ok" "$branch"
     zr_doctor_json_check "repositoryRemote" "$remote_ok" "$repo"
@@ -851,6 +996,7 @@ zr_doctor() {
     zr_doctor_text_bool "git" "$git_ok"
     zr_doctor_text_bool "git repository" "$repo_ok"
     zr_doctor_text_bool "tags available" "$tags_ok"
+    zr_doctor_text_bool "full history" "$history_ok"
     zr_doctor_text_bool "current branch" "$branch_ok ${branch:-}"
     zr_doctor_text_bool "branch allowed" "$allowed_ok"
     zr_doctor_text_bool "repository remote" "$remote_ok ${repo:-}"

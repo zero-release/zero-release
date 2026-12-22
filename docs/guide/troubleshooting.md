@@ -39,7 +39,11 @@ flowchart TD
 
 | Symptom | Check |
 |---|---|
-| No previous tag is detected | Use `actions/checkout` with `fetch-depth: 0` |
+| No previous tag is detected | Use `actions/checkout` with `fetch-depth: 0`, and confirm the tag is in the history of the release branch |
+| "Shallow clone without a reachable release tag" | Use `actions/checkout` with `fetch-depth: 0` |
+| Publishing failed after the tag was pushed | Fix the cause and rerun the failed job, or run `zero-release --resume` with the tagged commit checked out |
+| "Tag already exists" | The tag is outside the branch history. Merge the tagged commit, or delete the tag if that release was never completed |
+| "Push failed; nothing was released" | Another commit reached the branch first. The run for that commit will create the release |
 | No release is produced | Confirm commits use `feat:`, `fix:`, `perf:`, or breaking-change syntax |
 | Release works locally but not in CI | Check branch allowlists and GitHub event type |
 | Tag push fails | Add `permissions: contents: write` |

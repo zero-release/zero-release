@@ -144,6 +144,15 @@ zr_github_release_create() {
     201)
       printf 'github-release: created release %s\n' "${ZERO_RELEASE_NEXT_TAG:-}"
       ;;
+    422)
+      response="$(awk '{ print }' "$response_file" 2>/dev/null || true)"
+      if [ "${ZERO_RELEASE_RESUMING:-false}" = "true" ] && [[ "$response" == *already_exists* ]]; then
+        printf 'github-release: release %s already exists; skipping\n' "${ZERO_RELEASE_NEXT_TAG:-}"
+        return 0
+      fi
+      printf 'github-release: GitHub release create failed (HTTP %s): %s\n' "$status" "$response" >&2
+      return 1
+      ;;
     *)
       response="$(awk '{ print }' "$response_file" 2>/dev/null || true)"
       printf 'github-release: GitHub release create failed (HTTP %s): %s\n' "$status" "$response" >&2
