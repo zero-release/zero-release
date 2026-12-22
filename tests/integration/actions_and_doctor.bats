@@ -120,3 +120,33 @@ load "../helpers/test_helper.bash"
   assert_success
   ! git rev-parse -q --verify refs/tags/v1.0.1 >/dev/null
 }
+
+@test "pull request preview uses the target branch" {
+  make_repo
+  commit_file "chore: initial"
+  git tag v1.0.0
+  git checkout -q -b feature/preview
+  commit_file "feat: preview"
+
+  # Both a branch checkout and the detached merge commit used by Actions.
+  for checkout in branch detached; do
+    [ "$checkout" = "branch" ] || git checkout -q --detach
+    GITHUB_EVENT_NAME="pull_request" GITHUB_HEAD_REF="feature/preview" GITHUB_BASE_REF="main" \
+      run "$ZERO_RELEASE_BIN" --json --branches main
+    assert_success
+    assert_output_contains '"nextVersion": "1.1.0"'
+    assert_output_contains '"currentBranch": "main"'
+    assert_output_contains '"dryRun": true'
+  done
+  [ -z "$(git tag --list v1.1.0)" ]
+}
+
+@test "pull request preview rejects a target branch that is not allowed" {
+  make_repo
+  commit_file "feat: first"
+
+  GITHUB_EVENT_NAME="pull_request" GITHUB_HEAD_REF="main" GITHUB_BASE_REF="develop" \
+    run "$ZERO_RELEASE_BIN" --json --branches main
+  assert_failure
+  assert_output_contains 'Branch "develop" is not allowed'
+}

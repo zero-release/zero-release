@@ -411,6 +411,13 @@ zr_parse_args() {
 
 zr_current_branch() {
   local branch
+
+  # A pull request previews the release its target branch would get.
+  if [ "${GITHUB_EVENT_NAME:-}" = "pull_request" ] && [ -n "${GITHUB_BASE_REF:-}" ]; then
+    printf '%s\n' "$GITHUB_BASE_REF"
+    return 0
+  fi
+
   branch="$(git symbolic-ref --quiet --short HEAD 2>/dev/null || git rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
   if [ -z "$branch" ] || [ "$branch" = "HEAD" ]; then
     branch="${GITHUB_HEAD_REF:-${GITHUB_REF_NAME:-}}"

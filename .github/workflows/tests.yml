@@ -15,3 +15,15 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y bats
       - name: Run tests
         run: bats tests/unit/*.bats tests/integration/*.bats
+
+  preview:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Preview the release
+        uses: ./
+        with:
+          branches: "main"

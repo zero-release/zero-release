@@ -88,7 +88,7 @@ For stricter reproducibility, pin a full version tag:
 
 ## PR Previews
 
-On `pull_request` events, `zero-release` defaults to dry-run. The workflow can show which release would be produced without changing files, creating tags, pushing branches, or calling network plugins.
+On `pull_request` events, `zero-release` defaults to dry-run. The workflow can show which release would be produced without changing files, creating tags, pushing branches, or calling network plugins. The preview uses the target branch of the pull request, so `branches` must include it.
 
 ```yaml
 name: release-preview
