@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 290" width="960" height="290" role="img" aria-labelledby="t d">
+<title id="t">Packages in the patchgen lockfile</title>
+<desc id="d">The patchgen lockfile had 596 packages with semantic-release and 342 after switching to zero-release, 254 fewer.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#a9b8d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="960" height="290" rx="20" fill="#0d1424"/>
+<text x="40" y="52" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="22" fill="#f1f5ff" font-weight="700" text-anchor="start" xml:space="preserve">Packages in the patchgen lockfile</text>
+<text x="920" y="52" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="22" fill="#3ddc97" font-weight="700" text-anchor="end" xml:space="preserve">254 fewer</text>
+<text x="40" y="98" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" fill="#a9b8d8" font-weight="400" text-anchor="start" xml:space="preserve">With semantic-release</text>
+<rect x="40" y="110" width="700" height="46" rx="9" fill="#ffc857"/>
+<text x="758" y="145" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="34" fill="#ffc857" font-weight="700" text-anchor="start" xml:space="preserve">596</text>
+<text x="40" y="196" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" fill="#a9b8d8" font-weight="400" text-anchor="start" xml:space="preserve">With zero-release</text>
+<rect x="40" y="208" width="700" height="46" rx="9" fill="none" stroke="#33446b" stroke-width="2" stroke-dasharray="6 6"/>
+<rect x="40" y="208" width="401.7" height="46" rx="9" fill="#3ddc97"/>
+<text x="758" y="243" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="34" fill="#3ddc97" font-weight="700" text-anchor="start" xml:space="preserve">342</text>
+</svg>
