@@ -16,6 +16,14 @@ jobs:
         with:
           fetch-depth: 0
 
+      # Same checks as tests.yml, so a broken push never becomes a release.
+      - name: Run ShellCheck
+        run: shellcheck --severity=error bin/* lib/*.sh plugins/*/plugin
+      - name: Install bats
+        run: sudo apt-get update && sudo apt-get install -y bats
+      - name: Run tests
+        run: bats tests/unit/*.bats tests/integration/*.bats
+
       - name: Configure git
         run: |
           git config user.email "github-actions[bot]@users.noreply.github.com"
